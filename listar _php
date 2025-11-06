@@ -1,0 +1,36 @@
+<?php
+session_start();
+include("../conexion.php");
+
+$resultado = mysqli_query($conexion, "SELECT * FROM articulos");
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Artículos</title>
+</head>
+<body>
+<h2>Artículos registrados</h2>
+<a href="agregar.php">Agregar nuevo artículo</a> | <a href="../index.php">Salir</a>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>ID</th><th>Nombre</th><th>Unidades</th><th>Tipo</th><th>Bodega</th><th>Acciones</th>
+    </tr>
+    <?php while($row = mysqli_fetch_assoc($resultado)) { ?>
+        <tr>
+            <td><?= $row['id'] ?></td>
+            <td><?= $row['nombre'] ?></td>
+            <td><?= $row['unidades'] ?></td>
+            <td><?= $row['tipo'] ?></td>
+            <td><?= $row['bodega'] ?></td>
+            <td>
+                <a href="editar.php?id=<?= $row['id'] ?>">Editar</a> |
+                <a href="eliminar.php?id=<?= $row['id'] ?>">Eliminar</a>
+            </td>
+        </tr>
+    <?php } ?>
+</table>
+</body>
+</html>
